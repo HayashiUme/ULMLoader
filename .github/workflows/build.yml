@@ -1,0 +1,32 @@
+name: Build and pack ULMLoader
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      - name: Build
+        run: dotnet build ULMLoader.csproj -c Release
+      - name: Pack
+        run: dotnet pack ULMLoader.csproj -c Release --no-build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ULMLoader-NuGet
+          path: bin/Release/*.nupkg
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ULMLoader-plugin
+          path: bin/Release/net6.0/ULMLoader.dll
+          if-no-files-found: error

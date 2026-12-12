@@ -1,0 +1,36 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>ULMLoader</AssemblyName>
+    <RootNamespace>ULMLoader</RootNamespace>
+    <Version>0.1.0</Version>
+    <PackageId>ULMLoader</PackageId>
+    <PackageTitle>ULMLoader</PackageTitle>
+    <Authors>HayashiUme</Authors>
+    <Company>HayashiUme</Company>
+    <Description>Runtime and local GGUF model loader for TranslateUs.</Description>
+    <PackageTags>among-us;llama.cpp;gguf;local-ai;bepinex</PackageTags>
+    <PackageLicenseExpression>GPL-3.0-only</PackageLicenseExpression>
+    <PackageRequireLicenseAcceptance>false</PackageRequireLicenseAcceptance>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackageReleaseNotes>Initial standalone ULMLoader package.</PackageReleaseNotes>
+    <RepositoryUrl>https://github.com/HayashiUme/ULMLoader</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <PackageProjectUrl>https://github.com/HayashiUme/ULMLoader</PackageProjectUrl>
+    <PackageOutputPath>$(MSBuildProjectDirectory)\bin\$(Configuration)\</PackageOutputPath>
+    <GeneratePackageOnBuild>false</GeneratePackageOnBuild>
+    <IsPackable>true</IsPackable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="AmongUs.GameLibs.Steam" Version="2026.9.29" />
+    <PackageReference Include="BepInEx.IL2CPP.MSBuild" Version="2.1.0-rc.1">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+    <PackageReference Include="BepInEx.Unity.IL2CPP" Version="6.0.0-be.735" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="README.md" Pack="true" PackagePath="" />
+    <None Include="LICENSE" Pack="true" PackagePath="" />
+  </ItemGroup>
+</Project>
